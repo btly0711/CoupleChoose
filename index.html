@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f3ece0">
+  <title>如果给你 5 个点数 · 伴侣选择问卷</title>
+  <meta name="description" content="用 5 个点数选择伴侣：五类基础设定每类必选其一，特性词条自由勾选，点数不可透支。">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到问卷正文</a>
+
+  <div class="shell">
+    <header class="masthead">
+      <div class="masthead-watermark" id="watermarkBudget" aria-hidden="true">5</div>
+
+      <h1>
+        如果给你 <span class="title-num" id="titleBudget">5</span> 个点数，<br>
+        <em>去选一个伴侣。</em>
+      </h1>
+
+      <p class="lede">
+        五类基础设定，每类必须且只能选择一项；特性词条可以自由勾选。
+        正数返还点数，负数消耗点数——余额不足，问卷无法提交。
+      </p>
+
+      <div class="rule-row">
+        <span class="rule-chip"><i>01</i>基础五项各选其一</span>
+        <span class="rule-chip"><i>02</i>特性词条自由勾选</span>
+        <span class="rule-chip"><i>03</i>点数不可透支</span>
+      </div>
+
+      <div class="legend-row" aria-label="点数图例">
+        <span class="legend-label">点数图例</span>
+        <span class="legend-item"><span class="cost gain">+5</span>返还 5 点</span>
+        <span class="legend-item"><span class="cost loss">−6</span>消耗 6 点</span>
+        <span class="legend-item"><span class="cost zero">0</span>不增不减</span>
+      </div>
+    </header>
+
+    <div class="notices" id="notices" aria-live="polite"></div>
+
+    <div class="layout">
+      <main id="main">
+        <section class="section" aria-labelledby="base-heading">
+          <div class="section-head">
+            <span class="section-no" aria-hidden="true">I</span>
+            <div class="section-titles">
+              <h2 id="base-heading">基础板块</h2>
+              <p>每一类必须且只能选择一个。</p>
+            </div>
+            <span class="section-progress" id="baseProgress"><b>0</b> / 5 已选</span>
+          </div>
+          <div class="groups" id="baseGroups"></div>
+        </section>
+
+        <section class="section" aria-labelledby="traits-heading">
+          <div class="section-head">
+            <span class="section-no" aria-hidden="true">II</span>
+            <div class="section-titles">
+              <h2 id="traits-heading">特性词条</h2>
+              <p>可以自由勾选，也可以一个都不选。</p>
+            </div>
+            <span class="section-progress" id="traitProgress"><b>0</b> 项已选</span>
+          </div>
+          <div class="traits-grid" id="traitGrid"></div>
+        </section>
+      </main>
+
+      <aside class="panel" id="panel" aria-label="点数与已选词条">
+        <button
+          type="button"
+          class="panel-toggle"
+          id="panelToggle"
+          aria-expanded="false"
+          aria-controls="panelBody"
+        >
+          <span class="pt-left">
+            <span class="pt-label">可用点数</span>
+            <strong id="mobileRemaining">5</strong>
+          </span>
+          <span class="pt-mid" id="mobilePicked">已选 0 项</span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+
+        <div class="panel-body" id="panelBody">
+          <div class="budget-block">
+            <div class="budget-head">
+              <span class="eyebrow">可用点数</span>
+              <span class="budget-badge" id="budgetBadge">BASE 5 PT</span>
+            </div>
+
+            <div class="budget-number" id="budgetNumber">
+              <span id="remaining">5</span><span class="unit">点</span>
+            </div>
+
+            <div
+              class="meter"
+              id="meter"
+              role="progressbar"
+              aria-label="点数使用进度"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <span class="meter-fill" id="meterFill"></span>
+            </div>
+
+            <div class="budget-meta">
+              <span>已用 <b id="spent">0</b> / <b id="capacity">5</b></span>
+              <span class="budget-state" id="budgetState" aria-live="polite" aria-atomic="true">还可再用 5 点</span>
+            </div>
+
+            <div class="ledger">
+              <span>预算 <b id="ledgerBudget">5</b></span>
+              <span class="ledger-dot" aria-hidden="true">·</span>
+              <span>返还 <b id="gained">+0</b></span>
+              <span class="ledger-dot" aria-hidden="true">·</span>
+              <span>消耗 <b id="consumed">−0</b></span>
+            </div>
+          </div>
+
+          <div class="picks">
+            <div class="picks-head">
+              <h2>已选词条</h2>
+              <span class="picks-count" id="pickedCount">0 项</span>
+            </div>
+            <ul class="picks-list" id="pickedList"></ul>
+            <p class="picks-empty" id="pickedEmpty">
+              还没有选择任何词条。<br>
+              从上面的基础板块开始挑吧。
+            </p>
+          </div>
+
+          <div class="submit-wrap">
+            <button type="button" class="submit" id="submitBtn">
+              <span class="submit-label">提交问卷</span>
+              <span class="submit-arrow" aria-hidden="true">→</span>
+            </button>
+            <p class="submit-note" id="submitNote">提交成功后页面会刷新并清空作答。</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="modal-layer" id="modalLayer" hidden>
+    <div
+      class="modal"
+      id="modalBox"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      aria-describedby="modalBody"
+      tabindex="-1"
+    >
+      <div class="modal-mark" id="modalMark" aria-hidden="true">!</div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
